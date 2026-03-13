@@ -10,6 +10,9 @@ This project is a Spring Boot RESTful application that analyzes text (word/chara
 - **Spring Data JPA (Hibernate)**: persistence + relationships
 - **PostgreSQL**: database (`spring.jpa.hibernate.ddl-auto=update`)
 
+## AUTHOR; MICO HEAVEN ID: 26870
+
+
 ## How to run
 
 1. Create a PostgreSQL database (default configured):
@@ -168,15 +171,15 @@ Pagination returns only a **subset** of rows per request (e.g., 10 documents at 
 
 #### API endpoint with page/size/sortBy/direction:
 
+<img width="670" height="201" alt="image" src="https://github.com/user-attachments/assets/47084ad8-563e-4b7c-b77f-526e5f6c69c8" />
 
 #### Implementation (Sort + Pageable + PageRequest):
 
 <img width="506" height="88" alt="image" src="https://github.com/user-attachments/assets/da1b1a27-caaf-4938-a749-2144e74a19b9" />
 
-
 #### Repository support:
 
-<img width="670" height="201" alt="image" src="https://github.com/user-attachments/assets/47084ad8-563e-4b7c-b77f-526e5f6c69c8" />
+<img width="705" height="449" alt="image" src="https://github.com/user-attachments/assets/2708e30d-c1f5-45fe-ab0d-b827f224f2a6" />
 
 ---
 
@@ -211,9 +214,23 @@ In `TextAnalysisService.analyzeText(...)`:
    - creates `WordFrequency` with `textDocument`, `word`, and `frequencyCount`
    - persists with `wordFrequencyRepository.save(...)`
 
-#### Screenshot placeholder (Q4)
+#### Join entity: 
 
-![Q4 - Many-to-many screenshot](docs/screenshots/q4-many-to-many.png)
+<img width="433" height="207" alt="image" src="https://github.com/user-attachments/assets/97028d04-dd68-4b35-b28b-fcc28a3c6a15" />
+
+### Back-references:
+TextDocument.java screenshot
+
+<img width="390" height="62" alt="image" src="https://github.com/user-attachments/assets/d8bf51ce-f824-4ffa-b5c7-bc4b12b5ad16" />
+
+Word.java screenshot
+
+<img width="413" height="64" alt="image" src="https://github.com/user-attachments/assets/06e606d2-0736-47bd-916d-cf927c9759ee" />
+
+
+### Where join rows are created: 
+
+<img width="647" height="341" alt="image" src="https://github.com/user-attachments/assets/ffb75d7f-4dcb-45f5-a8c7-38305a310e96" />
 
 ---
 
@@ -231,9 +248,10 @@ This creates/uses the foreign key **`text_documents.user_id`** pointing to `user
 
 Another One-to-Many is **Location → User** (FK `users.location_id`) and **Location → Location (children)** (FK `locations.parent_id`).
 
-#### Screenshot placeholder (Q5)
+#### Screenshot 
 
-![Q5 - One-to-many screenshot](docs/screenshots/q5-one-to-many.png)
+<img width="660" height="806" alt="image" src="https://github.com/user-attachments/assets/ab05ebd6-85dd-4e2a-afca-fc295bed0467" />
+
 
 ---
 
@@ -253,9 +271,13 @@ How it works in the app:
 - then creates and saves an `AnalysisResult` with `analysisResult.setTextDocument(textDocument)`
 - the `analysis_results.text_id` FK connects the two
 
-#### Screenshot placeholder (Q6)
+#### Screenshot 
 
-![Q6 - One-to-one screenshot](docs/screenshots/q6-one-to-one.png)
+<img width="747" height="804" alt="image" src="https://github.com/user-attachments/assets/b362ea28-fa88-44c0-b817-a79bb4680c4b" />
+
+<img width="632" height="738" alt="image" src="https://github.com/user-attachments/assets/9880b0b5-f01f-4dbc-9ea2-58a37e5e4ebc" />
+
+
 
 ---
 
@@ -273,9 +295,8 @@ This project uses several:
 
 Conceptually, `existsByX(...)` runs an efficient existence query (commonly implemented by the provider as a `SELECT ... WHERE ... LIMIT 1` / `SELECT COUNT` check), returning `true`/`false` without loading full entity data.
 
-#### Screenshot placeholder (Q7)
-
-![Q7 - existsBy screenshot](docs/screenshots/q7-existsby.png)
+#### Screenshot 
+<img width="649" height="448" alt="image" src="https://github.com/user-attachments/assets/be5d5d36-d0fb-40c8-b091-d417f329da7e" />
 
 ---
 
@@ -303,9 +324,8 @@ Conceptually, `existsByX(...)` runs an efficient existence query (commonly imple
 
 This approach guarantees that users attached anywhere under a province (including villages) can be returned by following the stored `Location.parent_id` hierarchy.
 
-#### Screenshot placeholder (Q8)
+<img width="571" height="759" alt="image" src="https://github.com/user-attachments/assets/c23051f5-3851-4c35-bf8c-48790220b048" />
 
-![Q8 - Users by province screenshot](docs/screenshots/q8-users-by-province.png)
 
 ---
 
