@@ -1,0 +1,17 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "auca",
+    "wordcounterdb",
+    "postgres",
+    "postgresql"
+  ],
+  "ignorePaths": [
+    "target/**",
+    "node_modules/**",
+    ".git/**",
+    "*.jar",
+    "*.class"
+  ]
+}
