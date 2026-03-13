@@ -77,9 +77,10 @@ erDiagram
     - `word_id` (FK → `words`)
     - `frequency_count` (extra attribute)
 
-#### Screenshot placeholder (Q1)
+#### ERD
 
-![Q1 - ERD screenshot](docs/screenshots/q1-erd.png)
+<img width="760" height="526" alt="image" src="https://github.com/user-attachments/assets/e2f205ab-b396-42e0-9786-12c8c2a010b9" />
+
 
 ---
 
@@ -111,7 +112,21 @@ erDiagram
 
 #### Screenshot placeholder (Q2)
 
-![Q2 - Save location screenshot](docs/screenshots/q2-save-location.png)
+## Controller endpoint:
+
+<img width="888" height="667" alt="image" src="https://github.com/user-attachments/assets/96d35052-864b-4dca-97a4-d3a4f43d3d2f" />
+
+## Service logic (validation + parent relationship + save + existsBy):
+
+<img width="869" height="709" alt="image" src="https://github.com/user-attachments/assets/c3d0c2bb-2e63-41d1-b455-bd578c077fad" />
+
+## Parent FK mapping (relationship proof):
+
+<img width="350" height="78" alt="image" src="https://github.com/user-attachments/assets/3cb1fcd5-eee3-45e9-bfd9-7e3d8bfcd1e7" />
+
+
+
+
 
 ---
 
@@ -151,9 +166,17 @@ Pagination returns only a **subset** of rows per request (e.g., 10 documents at 
   - Less memory usage in the application.
   - Enables stable UI/API consumption with `Page` metadata (total elements, total pages, etc.).
 
-#### Screenshot placeholder (Q3)
+#### API endpoint with page/size/sortBy/direction:
 
-![Q3 - Sorting and pagination screenshot](docs/screenshots/q3-sorting-pagination.png)
+
+#### Implementation (Sort + Pageable + PageRequest):
+
+<img width="506" height="88" alt="image" src="https://github.com/user-attachments/assets/da1b1a27-caaf-4938-a749-2144e74a19b9" />
+
+
+#### Repository support:
+
+<img width="670" height="201" alt="image" src="https://github.com/user-attachments/assets/47084ad8-563e-4b7c-b77f-526e5f6c69c8" />
 
 ---
 
